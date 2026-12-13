@@ -1,0 +1,264 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef1f6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* MAIN WRAPPER */
+.main-wrapper {
+    width: 100%;
+    max-width: 950px;
+}
+
+/* MAIN CARD */
+.edit-card {
+    display: grid;
+    grid-template-columns: 36% 64%;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(25, 42, 70, 0.10);
+    border: 1px solid #e1e6ee;
+}
+
+/* LEFT PANEL */
+.left-panel {
+    background: #172b4d;
+    color: white;
+    padding: 35px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 650px;
+}
+
+/* BRAND */
+.brand {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #a9c7f5;
+}
+
+/* LEFT CONTENT */
+.left-content {
+    margin: auto 0;
+}
+
+.edit-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.left-content h1 {
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.left-content p {
+    font-size: 14px;
+    color: #c0cce0;
+    line-height: 1.8;
+}
+
+/* LEFT FOOTER */
+.left-footer {
+    font-size: 11px;
+    color: #91a4c2;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    padding: 42px 45px;
+}
+
+/* FORM HEADER */
+.form-header {
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    color: #1c2d46;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: #8b95a6;
+    font-size: 13px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    color: #394960;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    background: #fafbfd;
+    color: #25364e;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input:focus {
+    background: #ffffff;
+    border-color: #3478d4;
+    box-shadow: 0 0 0 3px rgba(52, 120, 212, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #aab2bf;
+}
+
+/* READONLY FIELD */
+.form-group .readonly-input {
+    background: #edf1f6;
+    color: #758197;
+    cursor: not-allowed;
+}
+
+/* BUTTON GROUP */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* COMMON BUTTON STYLE */
+.cancel-btn,
+.update-btn {
+    flex: 1;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* CANCEL */
+.cancel-btn {
+    background: #f0f2f6;
+    color: #526078;
+    border: 1px solid #dce2eb;
+}
+
+.cancel-btn:hover {
+    background: #e2e7ef;
+}
+
+/* UPDATE */
+.update-btn {
+    background: #286bc2;
+    color: white;
+    border: none;
+}
+
+.update-btn:hover {
+    background: #1d559e;
+    box-shadow: 0 5px 14px rgba(40, 107, 194, 0.20);
+    transform: translateY(-2px);
+}
+
+/* TABLET */
+@media (max-width: 750px) {
+
+    .edit-card {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .left-content {
+        margin: 30px 0;
+    }
+
+    .left-content h1 {
+        font-size: 23px;
+    }
+
+    .left-footer {
+        display: none;
+    }
+
+    .right-panel {
+        padding: 30px 25px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .left-panel {
+        padding: 22px;
+    }
+
+    .right-panel {
+        padding: 25px 18px;
+    }
+
+    .form-header h2 {
+        font-size: 22px;
+    }
+
+    .button-group {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .update-btn {
+        width: 100%;
+        flex: auto;
+    }
+}

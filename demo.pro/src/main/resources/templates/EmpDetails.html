@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Details</title>
+
+    <link rel="stylesheet" th:href="@{/css/Details.css}">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <div class="top-bar">
+            <div>
+                <h1>Employee Overview</h1>
+                <p>View complete employee information</p>
+            </div>
+
+            <a th:href="@{/hi/dashboard}" class="back-btn">
+                ← Dashboard
+            </a>
+        </div>
+
+        <div class="employee-container"
+             th:if="${employee != null}">
+
+            <!-- LEFT PANEL -->
+            <div class="employee-sidebar">
+
+                <div class="avatar">
+                    <span th:text="${#strings.substring(employee.name, 0, 1).toUpperCase()}">E</span>
+                </div>
+
+                <h2 th:text="${employee.name}">Employee Name</h2>
+
+                <p class="designation"
+                   th:text="${employee.designation}">
+                    Software Developer
+                </p>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Employee Record
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-info">
+                    <span>EMPLOYEE ID</span>
+                    <strong th:text="${employee.id}">101</strong>
+                </div>
+
+                <div class="sidebar-info">
+                    <span>DEPARTMENT</span>
+                    <strong th:text="${employee.department}">IT</strong>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="employee-content">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Personal Details</h2>
+                        <p>Employee information and contact details</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value"
+                         th:text="${employee.name}">John Doe</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Email Address</div>
+                    <div class="info-value"
+                         th:text="${employee.email}">john@gmail.com</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Designation</div>
+                    <div class="info-value"
+                         th:text="${employee.designation}">Developer</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Department</div>
+                    <div class="info-value"
+                         th:text="${employee.department}">IT</div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Employee ID</div>
+                    <div class="info-value"
+                         th:text="${employee.id}">101</div>
+                </div>
+
+                <div class="action-area">
+                    <a th:href="@{/hi/dashboard}" class="primary-btn">
+                        Back to Employee List
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="not-found" th:unless="${employee != null}">
+            <h2>Employee Not Found</h2>
+            <p>No employee information is available.</p>
+            <a th:href="@{/hi/dashboard}" class="primary-btn">
+                Return to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

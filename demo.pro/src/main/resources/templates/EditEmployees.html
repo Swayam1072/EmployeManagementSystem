@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Employee</title>
+
+    <link rel="stylesheet" th:href="@{/css/editEmployee.css}">
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+
+        <div class="edit-card">
+
+            <!-- LEFT PANEL -->
+            <div class="left-panel">
+
+                <div class="brand">
+                    EMPLOYEE MANAGEMENT
+                </div>
+
+                <div class="left-content">
+                    <div class="edit-icon">✎</div>
+
+                    <h1>Update Employee</h1>
+
+                    <p>
+                        Keep employee information accurate and
+                        up to date with our employee management system.
+                    </p>
+                </div>
+
+                <div class="left-footer">
+                    Employee Management System
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <div class="form-header">
+                    <h2>Edit Details</h2>
+                    <p>Modify the employee information below.</p>
+                </div>
+
+                <form th:action="@{/hi/dashboard/update/{id}(id=${employee.id})}"
+                      th:object="${employee}"
+                      method="post">
+
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <input type="text"
+                               th:field="*{id}"
+                               readonly
+                               class="readonly-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text"
+                               th:field="*{name}"
+                               placeholder="Enter employee name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email"
+                               th:field="*{email}"
+                               placeholder="Enter email address"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Designation</label>
+                        <input type="text"
+                               th:field="*{designation}"
+                               placeholder="Enter designation"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text"
+                               th:field="*{department}"
+                               placeholder="Enter department"
+                               required>
+                    </div>
+
+                    <div class="button-group">
+
+                        <a th:href="@{/hi/dashboard}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="update-btn">
+                            Update Employee →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
